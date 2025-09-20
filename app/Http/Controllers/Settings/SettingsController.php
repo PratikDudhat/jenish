@@ -1,0 +1,33 @@
+<?php
+
+namespace App\Http\Controllers\Settings;
+
+use App\Http\Controllers\Controller;
+use App\Models\Setting;
+use Illuminate\Support\Facades\Auth;
+use Inertia\Inertia;
+use App\Models\Currency;
+
+class SettingsController extends Controller
+{
+    /**
+     * Display the main settings page.
+     *
+     * @return \Inertia\Response
+     */
+    public function index()
+    {
+        // Get system settings using helper function
+        $systemSettings = settings();
+        $currencies = Currency::all();
+        return Inertia::render('settings/index', [
+            'systemSettings' => $systemSettings,
+            'settings' => $systemSettings, // For helper functions
+            'cacheSize' => getCacheSize(),
+            'currencies' => $currencies,
+            'timezones' => config('timezones'),
+            'dateFormats' => config('dateformat'),
+            'timeFormats' => config('timeformat'),
+        ]);
+    }
+}
