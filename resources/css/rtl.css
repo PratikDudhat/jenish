@@ -81,3 +81,74 @@ html[dir="rtl"] .group-has-data-[sidebar=menu-action]/menu-item:pr-8 {
   padding-right: 0.5rem !important;
   padding-left: 2rem !important;
 }
+
+/* Additional RTL support for components */
+html[dir="rtl"] .dropdown-menu {
+  text-align: right;
+}
+
+html[dir="rtl"] .select-content {
+  text-align: right;
+}
+
+html[dir="rtl"] .dialog {
+  text-align: right;
+}
+
+html[dir="rtl"] .sheet {
+  text-align: right;
+}
+
+html[dir="rtl"] .popover {
+  text-align: right;
+}
+
+html[dir="rtl"] .tooltip {
+  text-align: right;
+}
+
+html[dir="rtl"] .breadcrumb {
+  direction: rtl;
+}
+
+html[dir="rtl"] .navigation-menu {
+  direction: rtl;
+}
+
+/* RTL table support */
+html[dir="rtl"] table {
+  direction: rtl;
+}
+
+html[dir="rtl"] th,
+html[dir="rtl"] td {
+  text-align: right;
+}
+
+/* RTL form elements */
+html[dir="rtl"] input,
+html[dir="rtl"] textarea,
+html[dir="rtl"] select {
+  text-align: right;
+}
+
+html[dir="rtl"] input::placeholder,
+html[dir="rtl"] textarea::placeholder {
+  text-align: right;
+}
+
+/* RTL button groups */
+html[dir="rtl"] .button-group {
+  flex-direction: row-reverse;
+}
+
+/* RTL card layouts */
+html[dir="rtl"] .card-header,
+html[dir="rtl"] .card-content,
+html[dir="rtl"] .card-footer {
+  text-align: right;
+}
+
+html[dir="rtl"] .card-footer {
+  flex-direction: row-reverse;
+}

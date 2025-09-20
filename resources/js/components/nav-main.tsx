@@ -172,7 +172,7 @@ export function NavMain({ items = [], position }: { items: NavItem[]; position: 
     
     return (
         <SidebarGroup className="px-1.5 py-0">
-            <SidebarGroupLabel className={`flex w-full text-xs ${effectivePosition === 'right' ? 'justify-end' : 'justify-start'}`}>Platform</SidebarGroupLabel>
+            <SidebarGroupLabel className={`flex w-full text-xs ${effectivePosition === 'right' ? 'justify-end' : 'justify-start'} dark:text-gray-300`}>Platform</SidebarGroupLabel>
             <SidebarMenu>
                 {items.map((item) => (
                     <div key={item.title}>
@@ -191,7 +191,7 @@ export function NavMain({ items = [], position }: { items: NavItem[]; position: 
                                                             <Link 
                                                                 key={child.title} 
                                                                 href={child.href || '#'}
-                                                                className="block text-xs opacity-80 hover:opacity-100 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground px-2 py-1 rounded transition-colors"
+                                                                className="block text-xs opacity-80 hover:opacity-100 hover:bg-sidebar-accent hover:text-sidebar-accent-foreground px-2 py-1 rounded transition-colors dark:hover:bg-gray-700"
                                                                 onClick={(e) => e.stopPropagation()}
                                                             >
                                                                 {child.title}
@@ -218,13 +218,13 @@ export function NavMain({ items = [], position }: { items: NavItem[]; position: 
                                                     <div className="flex items-center gap-1">
                                                         {state !== "collapsed" && <span>{item.title}</span>}
                                                         {state !== "collapsed" && item.badge && (
-                                                            <span className="px-1.5 py-0.5 text-[10px] font-medium rounded-full bg-primary text-white">
+                                                            <span className="px-1.5 py-0.5 text-[10px] font-medium rounded-full bg-primary text-white dark:bg-primary">
                                                                 {item.badge.label}
                                                             </span>
                                                         )}
                                                     </div>
                                                     {state !== "collapsed" && (
-                                                        expandedItems[item.title] ? <ChevronDown className="h-4 w-4 ml-auto" /> : <ChevronRight className="h-4 w-4 ml-auto" />
+                                                        expandedItems[item.title] ? <ChevronDown className="h-4 w-4 ml-auto rtl:ml-0 rtl:mr-auto" /> : <ChevronRight className="h-4 w-4 ml-auto rtl:ml-0 rtl:mr-auto rtl:rotate-180" />
                                                     )}
                                                 </>
                                             )}

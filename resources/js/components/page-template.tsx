@@ -43,12 +43,12 @@ export function PageTemplate({
     <AppLayout breadcrumbs={pageBreadcrumbs}>
       <Head title={title} />
       
-      <div className="flex h-full flex-1 flex-col gap-4 p-4">
+      <div className="flex h-full flex-1 flex-col gap-4 p-4 dark:bg-gray-900">
         {/* Header with action buttons */}
-        <div className="flex items-center justify-between">
-          <h1 className="text-xl font-semibold">{title}</h1>
+        <div className="flex items-center justify-between [dir=rtl_&]:flex-row-reverse">
+          <h1 className="text-xl font-semibold dark:text-gray-100">{title}</h1>
           {actions && actions.length > 0 && (
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 [dir=rtl_&]:flex-row-reverse">
               {actions.map((action, index) => (
                 <Button 
                   key={index}
@@ -57,7 +57,7 @@ export function PageTemplate({
                   onClick={action.onClick}
                   className="cursor-pointer"
                 >
-                  {action.icon && <span className="mr-1">{action.icon}</span>}
+                  {action.icon && <span className="mr-1 [dir=rtl_&]:mr-0 [dir=rtl_&]:ml-1">{action.icon}</span>}
                   {action.label}
                 </Button>
               ))}
@@ -66,7 +66,7 @@ export function PageTemplate({
         </div>
         
         {/* Content */}
-        <div className={noPadding ? "" : "rounded-xl border p-6"}>
+        <div className={noPadding ? "" : "rounded-xl border p-6 dark:border-gray-700 dark:bg-gray-800"}>
           {children}
         </div>
       </div>

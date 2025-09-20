@@ -164,10 +164,10 @@ export const AppSidebar = React.memo(() => {
             className={style !== 'plain' ? 'sidebar-custom-style' : ''}
         >
             <SidebarHeader className={style !== 'plain' ? 'sidebar-styled' : ''} style={sidebarStyle}>
-                <div className="flex justify-center items-center p-2">
+                <div className="flex justify-center items-center p-2 rtl:flex-row-reverse">
                     <Link href={getFirstAvailableHref()} prefetch className="flex items-center justify-center">
                         {/* Logo for expanded sidebar */}
-                        <div className="h-12 group-data-[collapsible=icon]:hidden flex items-center">
+                        <div className="h-12 group-data-[collapsible=icon]:hidden flex items-center rtl:justify-end">
                             {(() => {
                                 const isDark = document.documentElement.classList.contains('dark');
                                 const currentLogo = isDark ? logoLight : logoDark;
@@ -186,7 +186,7 @@ export const AppSidebar = React.memo(() => {
                                         onError={() => updateBrandSettings({ [isDark ? 'logoLight' : 'logoDark']: '' })}
                                     />
                                 ) : (
-                                    <div className="h-12 text-inherit font-semibold flex items-center text-lg tracking-tight">
+                                    <div className="h-12 text-inherit font-semibold flex items-center text-lg tracking-tight dark:text-gray-100">
                                         JD
                                     </div>
                                 );
@@ -211,7 +211,7 @@ export const AppSidebar = React.memo(() => {
                                         onError={() => updateBrandSettings({ favicon: '' })}
                                     />
                                 ) : (
-                                    <div className="h-8 w-8 bg-primary text-white rounded flex items-center justify-center font-bold shadow-sm">
+                                    <div className="h-8 w-8 bg-primary text-white rounded flex items-center justify-center font-bold shadow-sm dark:bg-primary">
                                         W
                                     </div>
                                 );
@@ -222,7 +222,7 @@ export const AppSidebar = React.memo(() => {
 
                 {/* Business Switcher - Only show for company users */}
                 {userRole !== 'superadmin' && businesses.length > 0 && (
-                    <div className="px-2 pb-2">
+                    <div className="px-2 pb-2 rtl:text-right">
                         <DropdownMenu>
                             <DropdownMenuTrigger asChild>
                                 <Button
@@ -230,19 +230,19 @@ export const AppSidebar = React.memo(() => {
                                     className="w-full justify-between h-8 px-2 text-xs group-data-[collapsible=icon]:hidden"
                                     style={{ color: style !== 'plain' ? 'inherit' : undefined }}
                                 >
-                                    <div className="flex items-center gap-2 min-w-0">
+                                    <div className="flex items-center gap-2 min-w-0 rtl:flex-row-reverse">
                                         <Building2 className="h-3 w-3 flex-shrink-0" />
                                         <span className="truncate">{currentBusiness?.name || t('Select Business')}</span>
                                     </div>
                                     <ChevronDown className="h-4 w-4 flex-shrink-0" />
                                 </Button>
                             </DropdownMenuTrigger>
-                            <DropdownMenuContent align="start" className="w-56 max-h-[300px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent">
+                            <DropdownMenuContent align="start" className="w-56 max-h-[300px] overflow-y-auto scrollbar-thin scrollbar-thumb-gray-300 scrollbar-track-transparent dark:scrollbar-thumb-gray-600">
                                 <div className="p-2">
                                     <input
                                         type="text"
                                         placeholder="Search business..."
-                                        className="w-full px-2 py-1 text-sm border rounded focus:outline-none focus:ring-1 focus:ring-primary"
+                                        className="w-full px-2 py-1 text-sm border rounded focus:outline-none focus:ring-1 focus:ring-primary dark:bg-gray-700 dark:border-gray-600 dark:text-gray-100 rtl:text-right"
                                         onChange={(e) => {
                                             const searchElement = e.target.parentElement?.nextElementSibling;
                                             if (searchElement) {
@@ -266,16 +266,16 @@ export const AppSidebar = React.memo(() => {
                                                 className={business.id === auth.user?.current_business ? 'bg-accent' : ''}
                                                 data-business-name={business.name}
                                             >
-                                                <Building2 className="h-4 w-4 mr-2" />
+                                                <Building2 className="h-4 w-4 mr-2 rtl:mr-0 rtl:ml-2" />
                                                 <span className="truncate">{business.name}</span>
                                                 {business.id === auth.user?.current_business && (
-                                                    <span className="ml-auto text-xs text-muted-foreground">Current</span>
+                                                    <span className="ml-auto text-xs text-muted-foreground rtl:ml-0 rtl:mr-auto dark:text-gray-400">Current</span>
                                                 )}
                                             </DropdownMenuItem>
                                         ))
                                     ) : (
                                         <DropdownMenuItem disabled>
-                                            <span className="text-muted-foreground">No businesses found</span>
+                                            <span className="text-muted-foreground dark:text-gray-400">No businesses found</span>
                                         </DropdownMenuItem>
                                     )}
                                 </div>

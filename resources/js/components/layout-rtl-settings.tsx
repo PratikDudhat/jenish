@@ -26,8 +26,8 @@ export const LayoutRtlSettings = () => {
                         className={cn(
                             'flex items-center rounded-md px-3.5 py-1.5 transition-colors',
                             layoutPosition === value
-                                ? 'bg-white shadow-xs dark:bg-neutral-700 dark:text-neutral-100'
-                                : 'text-neutral-500 hover:bg-neutral-200/60 hover:text-black dark:text-neutral-400 dark:hover:bg-neutral-700/60',
+                                ? 'bg-white shadow-xs dark:bg-gray-700 dark:text-gray-100'
+                                : 'text-gray-500 hover:bg-gray-200/60 hover:text-black dark:text-gray-400 dark:hover:bg-gray-700/60',
                         )}
                     >
                         <Icon className="-ml-1 h-4 w-4" />

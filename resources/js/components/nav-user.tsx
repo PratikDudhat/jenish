@@ -19,17 +19,17 @@ export function NavUser({ position }: { position: 'left' | 'right' }) {
                     <DropdownMenuTrigger asChild>
                         <SidebarMenuButton
                             size="lg"
-                            className="text-sidebar-accent-foreground data-[state=open]:bg-sidebar-accent group flex items-center gap-2"
+                            className="text-sidebar-accent-foreground data-[state=open]:bg-sidebar-accent group flex items-center gap-2 dark:data-[state=open]:bg-gray-700"
                         >
                             {position === 'right' ? (
                                 <>
-                                    <UserInfo user={auth.user} className="text-right" position={position} />
+                                    <UserInfo user={auth.user} className="text-right rtl:text-left" position={position} />
                                     <ChevronsUpDown className="size-4" />
                                 </>
                             ) : (
                                 <>
                                     <ChevronsUpDown className="size-4" />
-                                    <UserInfo user={auth.user} className="text-left" position={position} />
+                                    <UserInfo user={auth.user} className="text-left rtl:text-right" position={position} />
                                 </>
                             )}
                         </SidebarMenuButton>

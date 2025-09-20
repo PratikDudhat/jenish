@@ -85,12 +85,12 @@ export default function AuthLayout({
     return (
          <>
          
-        <div className="flex min-h-screen w-full bg-slate-50 dark:bg-slate-900">
+        <div className="flex min-h-screen w-full bg-slate-50 dark:bg-slate-900 rtl:flex-row-reverse">
             <Head title={title} />
             
             {/* Left side - SVG illustration */}
             <div 
-                className="hidden lg:block lg:w-1/2 relative overflow-hidden"
+                className="hidden lg:block lg:w-1/2 relative overflow-hidden rtl:order-2"
                 style={{ backgroundColor: primaryColor }}
             >
                 {/* Background pattern */}
@@ -117,7 +117,7 @@ export default function AuthLayout({
                 >
                     <div className="h-full flex items-center justify-center p-8 relative z-10">
                             
-                        <div className="max-w-[700px] mx-auto w-full">
+                        <div className="max-w-[700px] mx-auto w-full rtl:text-right">
                             <svg width="787" height="758" viewBox="0 0 787 758" fill="none" xmlns="http://www.w3.org/2000/svg" xmlnsXlink="http://www.w3.org/1999/xlink" className="size-full">
                                 <rect x="30" y="12" width="723" height="723" rx="76" fill={hexToAdjustedRgba(primaryColor, 1, 0.096)}/>
                                 <path d="M62.9971 632V107.183C62.9971 72.8403 90.8374 45 125.18 45H637.997C676.657 45 707.997 76.3401 707.997 115V632C707.997 670.66 676.657 702 637.997 702H132.997C94.3371 702 62.9971 670.66 62.9971 632Z" fill={hexToAdjustedRgba(primaryColor,  1, 0)} stroke="white" strokeWidth="3" strokeDasharray="8 8"/>

@@ -5,7 +5,7 @@ import HeroSection from './components/HeroSection';
 import FeaturesSection from './components/FeaturesSection';
 import ScreenshotsSection from './components/ScreenshotsSection';
 import WhyChooseUs from './components/WhyChooseUs';
-import TemplatesSection from './components/TemplatesSection';
+
 import AboutUs from './components/AboutUs';
 import TeamSection from './components/TeamSection';
 import TestimonialsSection from './components/TestimonialsSection';
@@ -166,7 +166,7 @@ export default function LandingPage() {
 
   // Get section order or use default
   const sectionOrder = settings.config_sections?.section_order || [
-    'header', 'hero', 'features', 'screenshots', 'why_choose_us', 'templates', 'about', 
+    'header', 'hero', 'features', 'screenshots', 'why_choose_us', 'about', 
     'team', 'testimonials', 'faq', 'newsletter', 'contact', 'footer'
   ];
 
@@ -209,13 +209,7 @@ export default function LandingPage() {
         brandColor={primaryColor} 
       />
     ),
-    templates: () => isSectionVisible('templates') && (
-      <TemplatesSection 
-        settings={settings} 
-        sectionData={getSectionData('templates')}
-        brandColor={primaryColor} 
-      />
-    ),
+
     about: () => isSectionVisible('about') && (
       <AboutUs 
         settings={settings} 

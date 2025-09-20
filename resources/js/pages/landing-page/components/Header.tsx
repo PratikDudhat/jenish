@@ -95,20 +95,6 @@ export default function Header({ settings, sectionData, customPages = [], direct
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8" role="navigation" aria-label="Main navigation">
-            <Link
-              href={route('directory.index')}
-              className="text-gray-600 text-sm font-medium transition-colors relative group"
-              style={{ '--hover-color': brandColor } as React.CSSProperties}
-              onMouseEnter={(e) => e.currentTarget.style.color = brandColor}
-              onMouseLeave={(e) => e.currentTarget.style.color = ''}
-            >
-              {t("Business Directory")}
-              <span 
-                className="absolute -bottom-1 left-0 w-0 h-0.5 transition-all group-hover:w-full" 
-                style={{ backgroundColor: brandColor }}
-                aria-hidden="true"
-              ></span>
-            </Link>
             {menuItems.map((item) => (
               <Link
                 key={item.name}
@@ -204,13 +190,6 @@ export default function Header({ settings, sectionData, customPages = [], direct
               className="px-4 py-6 space-y-4"
               style={isTransparent ? { backgroundColor: 'white' } : { backgroundColor }}
             >
-              <Link
-                href={route('directory.index')}
-                className="block text-gray-600 hover:text-gray-900 text-base font-medium transition-colors"
-                onClick={() => setIsMenuOpen(false)}
-              >
-                {t("Business Directory")}
-              </Link>
               {menuItems.map((item) => (
                 <Link
                   key={item.name}

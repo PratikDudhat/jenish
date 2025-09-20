@@ -59,7 +59,7 @@ export function PageWrapper({
       actions={filteredActions}
       breadcrumbs={pageBreadcrumbs}
     >
-      <div className="space-y-4">
+      <div className="space-y-4 dark:text-gray-100">
         {children}
       </div>
     </PageTemplate>

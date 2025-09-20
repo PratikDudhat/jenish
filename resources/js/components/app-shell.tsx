@@ -22,7 +22,7 @@ export function AppShell({ children, variant = 'header' }: AppShellProps) {
 
     if (variant === 'header') {
         return (
-            <div className="flex min-h-screen w-full flex-col">
+            <div className="flex min-h-screen w-full flex-col dark:bg-gray-900">
                 {children}
                 <FloatingChatGpt />
             </div>
@@ -33,7 +33,7 @@ export function AppShell({ children, variant = 'header' }: AppShellProps) {
 
     return (
         <SidebarProvider defaultOpen={isOpen} open={isOpen} onOpenChange={handleSidebarChange}>
-            <div className={cn('flex w-full', position === 'right' ? 'flex-row-reverse' : 'flex-row')}>
+            <div className={cn('flex w-full dark:bg-gray-900', position === 'right' ? 'flex-row-reverse' : 'flex-row')}>
                 {children}
                 <FloatingChatGpt />
             </div>

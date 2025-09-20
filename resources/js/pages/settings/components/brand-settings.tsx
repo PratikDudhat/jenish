@@ -230,6 +230,15 @@ export default function BrandSettings({ userSettings }: BrandSettingsProps) {
   const handleLayoutDirectionChange = (direction: LayoutPosition) => {
     setSettings(prev => ({ ...prev, layoutDirection: direction }));
     updatePosition(direction);
+    
+    // Set document direction immediately like language switcher does
+    const docDirection = direction === 'right' ? 'rtl' : 'ltr';
+    document.documentElement.dir = docDirection;
+    document.documentElement.setAttribute('dir', docDirection);
+    
+    // Trigger i18n reload to ensure all components update properly
+    const { i18n } = require('react-i18next');
+    i18n.changeLanguage(i18n.language);
   };
 
   // Handle theme mode change

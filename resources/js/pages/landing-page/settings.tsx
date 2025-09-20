@@ -17,7 +17,7 @@ import { Separator } from '@/components/ui/separator';
 import FeaturesSection from './settings-features';
 import AboutSection from './settings-about';
 import ContactSection from './settings-contact';
-import TemplatesSection from './settings-templates';
+
 import LivePreview from './components/LivePreview';
 
 import { defaultLandingPageSections } from './templates/default-sections';
@@ -51,7 +51,7 @@ export default function LandingPageSettings() {
   const { themeColor, customColor } = useBrand();
   const brandColor = themeColor === 'custom' ? customColor : THEME_COLORS[themeColor as keyof typeof THEME_COLORS];
   const [activeTab, setActiveTab] = useState<'setup' | 'layout' | 'content' | 'social' | 'engagement'>('setup');
-  const [activeSection, setActiveSection] = useState<'general' | 'header' | 'hero' | 'features' | 'screenshots' | 'whychooseus' | 'templates' | 'about' | 'team' | 'testimonials' | 'active_campaigns' | 'plans' | 'faq' | 'newsletter' | 'contact' | 'footer' | 'order' | 'advanced'>('general');
+  const [activeSection, setActiveSection] = useState<'general' | 'header' | 'hero' | 'features' | 'screenshots' | 'whychooseus' | 'about' | 'team' | 'testimonials' | 'active_campaigns' | 'plans' | 'faq' | 'newsletter' | 'contact' | 'footer' | 'order' | 'advanced'>('general');
   const [isLoading, setIsLoading] = useState(false);
   
   // Helper function for consistent dark mode styling
@@ -250,7 +250,7 @@ export default function LandingPageSettings() {
                 const tabSections = {
                   setup: [{ key: 'general', label: t('General') }, { key: 'order', label: t('Order') }, { key: 'advanced', label: t('Advanced') }],
                   layout: [{ key: 'header', label: t('Header') }, { key: 'hero', label: t('Hero') }, { key: 'footer', label: t('Footer') }],
-                  content: [{ key: 'features', label: t('Features') }, { key: 'screenshots', label: t('Screenshots') }, { key: 'whychooseus', label: t('Why Us') }, { key: 'templates', label: t('Templates') }, { key: 'about', label: t('About') }, { key: 'active_campaigns', label: t('Campaigns') }],
+                  content: [{ key: 'features', label: t('Features') }, { key: 'screenshots', label: t('Screenshots') }, { key: 'whychooseus', label: t('Why Us') }, { key: 'about', label: t('About') }, { key: 'active_campaigns', label: t('Campaigns') }],
                   social: [{ key: 'team', label: t('Team') }, { key: 'testimonials', label: t('Reviews') }, { key: 'plans', label: t('Plans') }],
                   engagement: [{ key: 'faq', label: t('FAQ') }, { key: 'newsletter', label: t('Newsletter') }, { key: 'contact', label: t('Contact') }]
                 };
@@ -1078,19 +1078,7 @@ export default function LandingPageSettings() {
               </div>
             )}
             
-            {/* Templates Section */}
-            {activeSection === 'templates' && (
-              <TemplatesSection 
-                data={data} 
-                setData={setData} 
-                errors={errors} 
-                handleInputChange={handleInputChange}
-                getSectionData={getSectionData}
-                updateSectionData={updateSectionData}
-                updateSectionVisibility={updateSectionVisibility}
-                t={t}
-              />
-            )}
+
             
             {/* WhyChooseUs Section */}
             {activeSection === 'whychooseus' && (
@@ -3088,7 +3076,7 @@ export default function LandingPageSettings() {
                         features: t('Features'),
                         screenshots: t('Screenshots'),
                         why_choose_us: t('Why Choose Us'),
-                        templates: t('Templates'),
+
                         about: t('About'),
                         team: t('Team'),
                         testimonials: t('Testimonials'),
